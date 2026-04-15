@@ -1,35 +1,39 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <title>Breast Cancer Prediction</title>
+  <title>Prediction Result</title>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Bootstrap -->
   <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
-  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+
+  <style>
+    body {
+      background-color: #f8f9fa;
+    }
+    .box {
+      margin-top: 100px;
+      padding: 30px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+  </style>
 </head>
+
 <body>
 
-<div class="container-fluid" style="background-color: #fff">
+<div class="container">
+  <div class="box">
+    <h2>Prediction Result</h2>
 
-  {% include "footer.html" %}
+    <h1 style="color: red;">{{ result }}</h1>
 
-  <div class="container">
-    
-
-    <div class="jumbotron">
-      <h1>Cancer is Predicted to be {{ output }}</h1>      
-      <p>The Probability of {{ output }} is {{ accuracy * 100 }} %.</p>
-      <p>The time taken to predict is {{ time }} s.</p>
-    </div>
-
-    {% include "tumor.html" %}
-
-    {% include "copyrights.html" %}
-
-  </div>  
-
-
+    <br>
+    <a href="/" class="btn btn-success">Try Another Image</a>
+  </div>
 </div>
 
 </body>
